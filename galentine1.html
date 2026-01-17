@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Be My Galentine 💗</title>
+
+  <style>
+    body {
+      background-color: #fff0f5;
+      text-align: center;
+      font-family: "Comic Sans MS", cursive;
+      margin-top: 60px;
+    }
+
+    h1 {
+      color: #ff4d88;
+      font-size: 34px;
+    }
+
+    button {
+      font-size: 22px;
+      padding: 12px 28px;
+      margin: 20px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background-color: #ff66b2;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ffd1e8;
+    }
+
+    img {
+      width: 230px;
+      margin: 20px;
+      display: block;
+    }
+
+    .heart {
+      width: 200px;
+      height: 200px;
+      background-color: pink;
+      position: relative;
+      margin: 40px auto;
+      transform: rotate(-45deg);
+      animation: pulse 1.2s infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      width: 200px;
+      height: 200px;
+      background-color: pink;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart::before {
+      top: -100px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 100px;
+      top: 0;
+    }
+
+    @keyframes pulse {
+      0% { transform: rotate(-45deg) scale(1); }
+      50% { transform: rotate(-45deg) scale(1.1); }
+      100% { transform: rotate(-45deg) scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 id="question">💗 Will you be my Galentine? 💗</h1>
+
+  <img id="sceneImg" src="please-yes.jpg">
+
+  <button id="yesBtn" onclick="yesClick()">Yes 💖</button>
+  <button id="noBtn" onclick="noClick()">No 😭</button>
+
+  <script>
+    let noCount = 0;
+
+    function noClick() {
+      noCount++;
+
+      if (noCount === 1) {
+        document.getElementById("question").innerText = "🥺 please say yes";
+        document.getElementById("sceneImg").src = "please-yes.jpg";
+      }
+      else if (noCount === 2) {
+        document.getElementById("question").innerText = "😢 how could you say no";
+        document.getElementById("sceneImg").src = "u-said-no.jpg";
+      }
+      else if (noCount === 3) {
+        document.getElementById("question").innerText = "😈 say yes rn";
+        document.getElementById("sceneImg").src = "gun.jpg";
+        document.getElementById("noBtn").style.display = "none";
+      }
+    }
+
+    function yesClick() {
+      document.body.innerHTML = `
+        <h1>💘 YOU’RE THE LOVE OF MY LIFE 💘</h1>
+        <div class="heart"></div>
+        <img src="shy-love.jpg">
+        <p>💗 i love u 💗</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
+
+
